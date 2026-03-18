@@ -3,6 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <style>
+      /* Fullscreen edge-to-edge: prevent 100vh issues on mobile */
+      html, body, #root {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        min-height: 100%;
+        overflow-x: hidden;
+      }
+      html { height: -webkit-fill-available; }
+      body { min-height: -webkit-fill-available; }
+    </style>
     <title>Salon - Book Beauty &amp; Grooming Services</title>
     <meta name="description" content="Book beauty, grooming, and wellness services at top-rated salons near you. Haircuts, facials, bridal packages and more.">
     <meta name="author" content="Lovable" />
