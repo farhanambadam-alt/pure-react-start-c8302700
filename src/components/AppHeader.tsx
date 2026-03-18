@@ -108,8 +108,9 @@ const AppHeader = ({
       <header
         className="fixed top-0 left-0 right-0 z-40"
         style={{
-          paddingTop: 'calc(env(safe-area-inset-top, 0px) + 6px)',
-          paddingLeft: 'env(safe-area-inset-left, 0px)',
+          paddingTop: 'calc(var(--safe-top) + 6px)',
+          paddingLeft: 'var(--safe-left)',
+          paddingRight: 'var(--safe-right)',
           paddingRight: 'env(safe-area-inset-right, 0px)',
           background: scrolled ? solidBg : transparentBg,
           borderBottom: scrolled
