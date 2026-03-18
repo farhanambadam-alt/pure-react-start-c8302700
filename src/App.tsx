@@ -37,7 +37,6 @@ const App = () => (
            <div
               className="relative overflow-hidden flex flex-col"
               style={{
-                minHeight: '100%',
                 minHeight: '-webkit-fill-available',
                 paddingLeft: 'var(--safe-left)',
                 paddingRight: 'var(--safe-right)',
