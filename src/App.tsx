@@ -34,11 +34,18 @@ const App = () => (
         <Toaster />
         <Sonner />
         <BrowserRouter>
-          <div className="relative min-h-screen overflow-hidden">
-            <div className="fixed inset-0 -z-10 pointer-events-none">
-              <GenderBackground />
-            </div>
-            <div className="relative z-0 max-w-7xl mx-auto md:px-8">
+           <div
+              className="relative overflow-hidden flex flex-col"
+              style={{
+                minHeight: '-webkit-fill-available',
+                paddingLeft: 'var(--safe-left)',
+                paddingRight: 'var(--safe-right)',
+              }}
+            >
+             <div className="fixed inset-0 -z-10 pointer-events-none">
+               <GenderBackground />
+             </div>
+             <div className="relative z-0 flex-1 max-w-7xl mx-auto w-full md:px-8">
               <Suspense fallback={
                 <div className="min-h-screen flex items-center justify-center">
                   <div className="flex flex-col items-center gap-3">

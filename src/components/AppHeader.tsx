@@ -108,9 +108,9 @@ const AppHeader = ({
       <header
         className="fixed top-0 left-0 right-0 z-40"
         style={{
-          paddingTop: 'calc(env(safe-area-inset-top, 0px) + 6px)',
-          paddingLeft: 'env(safe-area-inset-left, 0px)',
-          paddingRight: 'env(safe-area-inset-right, 0px)',
+          paddingTop: 'calc(var(--safe-top) + 6px)',
+          paddingLeft: 'var(--safe-left)',
+          paddingRight: 'var(--safe-right)',
           background: scrolled ? solidBg : transparentBg,
           borderBottom: scrolled
             ? '1px solid hsl(var(--border) / 0.5)'
@@ -138,7 +138,7 @@ const AppHeader = ({
       <div
         aria-hidden="true"
         style={{
-          height: 'calc(env(safe-area-inset-top, 0px) + 64px)',
+          height: 'calc(var(--safe-top) + 64px)',
         }}
       />
 
