@@ -111,7 +111,6 @@ const AppHeader = ({
           paddingTop: 'calc(var(--safe-top) + 6px)',
           paddingLeft: 'var(--safe-left)',
           paddingRight: 'var(--safe-right)',
-          paddingRight: 'var(--safe-right)',
           background: scrolled ? solidBg : transparentBg,
           borderBottom: scrolled
             ? '1px solid hsl(var(--border) / 0.5)'
