@@ -78,6 +78,7 @@ dependencies:
 ### `lib/main.dart`
 
 ```dart
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:webview_flutter/webview_flutter.dart';
@@ -85,14 +86,12 @@ import 'package:webview_flutter/webview_flutter.dart';
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Enable edge-to-edge rendering
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
 
-  // Make status bar and navigation bar transparent
   SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
     statusBarColor: Colors.transparent,
-    statusBarIconBrightness: Brightness.dark, // dark icons on light bg
-    statusBarBrightness: Brightness.light, // iOS: light status bar background
+    statusBarIconBrightness: Brightness.dark,
+    statusBarBrightness: Brightness.light,
     systemNavigationBarColor: Colors.transparent,
     systemNavigationBarIconBrightness: Brightness.dark,
     systemNavigationBarContrastEnforced: false,
@@ -110,7 +109,6 @@ class MyApp extends StatelessWidget {
       title: 'Salon App',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        // Match web app background to prevent flash
         scaffoldBackgroundColor: const Color(0xFFF5F2EF),
       ),
       home: const WebViewScreen(),
@@ -138,12 +136,41 @@ class _WebViewScreenState extends State<WebViewScreen> {
       ..setNavigationDelegate(
         NavigationDelegate(
           onPageStarted: (url) => debugPrint('Loading: $url'),
-          onPageFinished: (url) => debugPrint('Loaded: $url'),
+          onPageFinished: (url) {
+            debugPrint('Loaded: $url');
+            _injectSafeAreaInsets();
+          },
           onWebResourceError: (error) =>
               debugPrint('WebView error: ${error.description}'),
         ),
       )
       ..loadRequest(Uri.parse('https://YOUR_DEPLOYED_URL_HERE'));
+  }
+
+  /// Reads real device padding (status bar, gesture bar, notch)
+  /// and injects them as CSS custom properties into the web app.
+  void _injectSafeAreaInsets() {
+    final padding = MediaQuery.of(context).padding;
+    final dpr = MediaQuery.of(context).devicePixelRatio;
+
+    // padding values are already in logical pixels — use directly
+    final top = padding.top;
+    final bottom = padding.bottom;
+    final left = padding.left;
+    final right = padding.right;
+
+    final js = '''
+      (function() {
+        var root = document.documentElement.style;
+        root.setProperty('--flutter-safe-top', '${top}px');
+        root.setProperty('--flutter-safe-bottom', '${bottom}px');
+        root.setProperty('--flutter-safe-left', '${left}px');
+        root.setProperty('--flutter-safe-right', '${right}px');
+      })();
+    ''';
+
+    _controller.runJavaScript(js);
+    debugPrint('Injected safe area: top=$top bottom=$bottom left=$left right=$right');
   }
 
   @override

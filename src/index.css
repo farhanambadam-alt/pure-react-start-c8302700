@@ -81,10 +81,11 @@
 @layer base {
   /* ── Safe area CSS variables (fallback to 0 in browser) ── */
   :root {
-    --safe-top: env(safe-area-inset-top, 0px);
-    --safe-bottom: env(safe-area-inset-bottom, 0px);
-    --safe-left: env(safe-area-inset-left, 0px);
-    --safe-right: env(safe-area-inset-right, 0px);
+  /* Flutter bridge overrides (set via JS), fallback to env() or 0 */
+  --safe-top: var(--flutter-safe-top, env(safe-area-inset-top, 0px));
+  --safe-bottom: var(--flutter-safe-bottom, env(safe-area-inset-bottom, 0px));
+  --safe-left: var(--flutter-safe-left, env(safe-area-inset-left, 0px));
+  --safe-right: var(--flutter-safe-right, env(safe-area-inset-right, 0px));
   }
 
   /* ── Default (neutral) ── */
