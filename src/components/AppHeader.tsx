@@ -139,7 +139,7 @@ const AppHeader = ({
       <div
         aria-hidden="true"
         style={{
-          height: 'calc(env(safe-area-inset-top, 0px) + 64px)',
+          height: 'calc(var(--safe-top) + 64px)',
         }}
       />
 
